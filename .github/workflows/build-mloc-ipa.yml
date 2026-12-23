@@ -1,0 +1,105 @@
+name: Build MLoc 1.4 Licensed IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-unsigned-ipa:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode 27
+        run: |
+          set -e
+          ls /Applications | grep -i '^Xcode' || true
+          for v in 27.3 27.2 27.1 27.0 27; do
+            if [ -d "/Applications/Xcode_${v}.app" ]; then
+              sudo xcode-select -s "/Applications/Xcode_${v}.app/Contents/Developer"
+              echo "Selected Xcode $v"
+              xcodebuild -version
+              exit 0
+            fi
+          done
+          echo "Using default Xcode:"
+          xcodebuild -version
+
+      - name: Build Go WLOC MITM static library
+        run: |
+          set -e
+          if ! command -v go >/dev/null 2>&1; then
+            brew install go
+          fi
+          go version
+          cd WLocMitmGo
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          CC=$(xcrun --sdk iphoneos -f clang)
+          GOOS=ios GOARCH=arm64 CGO_ENABLED=1 CC="$CC" \
+            CGO_CFLAGS="-arch arm64 -miphoneos-version-min=15.0 -isysroot $SDK" \
+            CGO_LDFLAGS="-arch arm64 -miphoneos-version-min=15.0 -isysroot $SDK" \
+            go build -trimpath -ldflags="-s -w" -buildmode=c-archive \
+            -o ../WLocMitm/libwloc_mitm.a .
+          test -s ../WLocMitm/libwloc_mitm.a
+
+      - name: Archive unsigned Release
+        run: |
+          set -e
+          xcodebuild clean archive \
+            -project RoamControl.xcodeproj \
+            -scheme RoamControl \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/MLoc.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            DEVELOPMENT_TEAM="" \
+            ROAMCONTROL_BUILD_TIMESTAMP="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+      - name: Package unsigned IPA
+        run: |
+          set -e
+          APP_PATH="$PWD/build/MLoc.xcarchive/Products/Applications/RoamControl.app"
+          test -d "$APP_PATH"
+          test -d "$APP_PATH/PlugIns/WlocTunnel.appex"
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Info.plist")
+          BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP_PATH/Info.plist")
+          OUT_NAME="MLoc-${VERSION}-${BUILD}-licensed-unsigned.ipa"
+          mkdir -p "$PWD/build/Payload"
+          cp -R "$APP_PATH" "$PWD/build/Payload/"
+          (cd "$PWD/build" && zip -qry "$OUT_NAME" Payload)
+          ls -lh "$PWD/build/$OUT_NAME"
+          shasum -a 256 "$PWD/build/$OUT_NAME"
+          echo "IPA_NAME=$OUT_NAME" >> "$GITHUB_ENV"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MLoc-licensed-unsigned-ipa
+          path: build/*.ipa
+          retention-days: 14
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="v1.4-licensed-${{ github.run_number }}"
+          SHA=$(shasum -a 256 "build/${IPA_NAME}" | awk '{print $1}')
+          gh release create "$TAG" "build/${IPA_NAME}" \
+            --title "MLoc v1.4 卡密版（未签名 · 隐藏齿轮）" \
+            --notes "未签名 IPA，请使用支持 Network Extension（packet-tunnel-provider 与 allow-vpn）的证书重签或 TrollStore 安装。
+
+          - 对接现有发卡后端：https://api.gggggka.bond/license（Ed25519 公钥验签，一机一码）
+          - UI 风格对齐 MLoc 1.4（WlocPalette / CardSurface / Liquid Glass）
+          - 已隐藏首页右上角设置齿轮（点「就绪 >」或侧边栏仍可打开设置）
+          - 保留全部原项目版权与 AGPL-3.0 协议
+
+          SHA-256: \`${SHA}\`"
