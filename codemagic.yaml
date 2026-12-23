@@ -1,34 +1,28 @@
-# Codemagic CI —— 构建 wloc 未签名 IPA 并发布到 GitHub Release
-#
-# 前置条件：在 Codemagic 建环境变量组 `github`，加入 GITHUB_TOKEN
-#（GitHub PAT，需 repo 权限，务必勾选 Secure）。
-#
-# 触发方式：推送 tag。建议 tag 与工程版本号保持一致，例如 v1.4-39。
-#
-# 分发模型：未签名 IPA，终端用户用自己的证书 / SideStore 自签安装，故无需上传任何证书。
-
+# Codemagic CI —— 使用 Mac mini M2 构建 MLoc 1.4 卡密版未签名 IPA
 workflows:
   unsigned-ipa:
-    name: wloc Unsigned IPA
-    max_build_duration: 60
+    name: MLoc 1.4 Licensed Unsigned IPA
+    max_build_duration: 45
     instance_type: mac_mini_m2
     environment:
-      xcode: "27.1"                 # iOS 27 需要 Xcode 27；默认 26.4 会编译失败
+      xcode: "27.1"
       vars:
         XCODE_PROJECT: "RoamControl.xcodeproj"
         XCODE_SCHEME: "RoamControl"
-      groups:
-        - github
     triggering:
       events:
         - tag
+      branch_patterns:
+        - pattern: "main"
+          include: true
       tag_patterns:
         - pattern: "*"
           include: true
     scripts:
-      - name: 打印工具链与可用 scheme（排障用）
+      - name: 打印工具链与可用 Xcode
         script: |
           set -e
+          ls /Applications | grep -i '^Xcode' || true
           xcodebuild -version
           xcodebuild -list -project "$XCODE_PROJECT"
 
@@ -38,6 +32,7 @@ workflows:
           if ! command -v go >/dev/null 2>&1; then
             brew install go
           fi
+          go version
           cd WLocMitmGo
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           CC=$(xcrun --sdk iphoneos -f clang)
@@ -57,7 +52,7 @@ workflows:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -archivePath "$CM_BUILD_DIR/wloc.xcarchive" \
+            -archivePath "$CM_BUILD_DIR/MLoc.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -68,91 +63,18 @@ workflows:
       - name: 打包未签名 IPA
         script: |
           set -e
-          APP_PATH="$CM_BUILD_DIR/wloc.xcarchive/Products/Applications/RoamControl.app"
-          if [ ! -d "$APP_PATH" ]; then
-            echo "未找到 .app：$APP_PATH" >&2
-            ls -R "$CM_BUILD_DIR/wloc.xcarchive/Products" || true
-            exit 1
-          fi
-
-          TUNNEL_APPEX="$APP_PATH/PlugIns/WlocTunnel.appex"
-          if [ ! -d "$TUNNEL_APPEX" ]; then
-            echo "未找到隧道扩展：$TUNNEL_APPEX" >&2
-            ls -R "$APP_PATH/PlugIns" || true
-            exit 1
-          fi
-
+          APP_PATH="$CM_BUILD_DIR/MLoc.xcarchive/Products/Applications/RoamControl.app"
+          test -d "$APP_PATH"
+          test -d "$APP_PATH/PlugIns/WlocTunnel.appex"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Info.plist")
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP_PATH/Info.plist")
-          VER="${VERSION}-${BUILD}"
-          echo "版本：$VER"
-
-          WORK="$CM_BUILD_DIR/ipa_wloc_tunnel"
+          OUT_NAME="MLoc-${VERSION}-${BUILD}-licensed-unsigned.ipa"
+          WORK="$CM_BUILD_DIR/ipa_work"
           rm -rf "$WORK" && mkdir -p "$WORK/Payload"
           cp -R "$APP_PATH" "$WORK/Payload/"
-          (cd "$WORK" && zip -qry "$CM_BUILD_DIR/wloc-tunnel-${VER}.ipa" Payload)
-          ls -lh "$CM_BUILD_DIR/wloc-tunnel-${VER}.ipa"
-          echo "TUNNEL_IPA=$CM_BUILD_DIR/wloc-tunnel-${VER}.ipa" >> "$CM_ENV"
+          (cd "$WORK" && zip -qry "$CM_BUILD_DIR/$OUT_NAME" Payload)
+          ls -lh "$CM_BUILD_DIR/$OUT_NAME"
+          shasum -a 256 "$CM_BUILD_DIR/$OUT_NAME"
     artifacts:
       - $CM_BUILD_DIR/*.ipa
       - /tmp/xcodebuild_logs/*.log
-    publishing:
-      scripts:
-        - name: 发布 IPA 到 GitHub Release
-          script: |
-            set -e
-            TUNNEL_IPA="${TUNNEL_IPA:-$(ls "$CM_BUILD_DIR"/wloc-tunnel-*.ipa 2>/dev/null | head -1)}"
-            TUNNEL_NAME=$(basename "$TUNNEL_IPA")
-
-            TAG="$CM_TAG"
-            if [ -z "$TAG" ]; then
-              TAG=$(git describe --tags --exact-match 2>/dev/null || true)
-            fi
-            if [ -z "$TAG" ]; then
-              echo "当前提交没有对应的 tag，跳过发布。"
-              echo "IPA 可从本次构建的 Artifacts 下载。"
-              exit 0
-            fi
-
-            if [ -z "$GITHUB_TOKEN" ]; then
-              echo "构建由 tag $TAG 触发，但未找到 GITHUB_TOKEN，无法发布。" >&2
-              exit 1
-            fi
-
-            echo "发布版本：$TAG"
-            command -v gh >/dev/null 2>&1 || brew install gh
-
-            TUNNEL_SHA256=$(shasum -a 256 "$TUNNEL_IPA" | awk '{print $1}')
-
-            NOTES=$(cat <<EOF2
-            未签名 IPA，请用自己的 Apple 账号通过 SideStore / AltStore 自签后安装。
-
-            **系统要求**：iOS/iPadOS 27.3.1、18.7.13、17.7.12 **之前**（本工程部署目标 iOS 27），并需开启开发者模式。
-            修复后的系统已修复 CVE-2026-114015，WLOC MITM 会直接提示系统版本不支持。
-
-            **签名要求**：必须给主 App 与 WlocTunnel.appex 注入 \`packet-tunnel-provider\`，主 App 还需 \`allow-vpn\`。
-            免费 Apple ID 无法启用 Network Extension 权限，请使用付费或企业证书签名。
-
-            **使用前请先断开其他 VPN / 代理**：iOS 同时只允许一条 VPN 生效。
-
-            应用只保留「本机隧道 + WLOC MITM」路径，配对与虚拟外设已移除。
-
-            安装与使用说明见 [README](https://github.com/$CM_REPO_SLUG#readme)，
-            本次变更见 [CHANGELOG](https://github.com/$CM_REPO_SLUG/blob/main/CHANGELOG.md)。
-
-            \`\`\`
-            $TUNNEL_NAME
-            SHA-256  $TUNNEL_SHA256
-            \`\`\`
-            EOF2
-            )
-
-            if gh release view "$TAG" --repo "$CM_REPO_SLUG" >/dev/null 2>&1; then
-              echo "Release $TAG 已存在，覆盖上传 IPA。"
-              gh release upload "$TAG" "$TUNNEL_IPA" --repo "$CM_REPO_SLUG" --clobber
-            else
-              gh release create "$TAG" --repo "$CM_REPO_SLUG" \
-                --title "$TAG" \
-                --notes "$NOTES" \
-                "$TUNNEL_IPA"
-            fi
