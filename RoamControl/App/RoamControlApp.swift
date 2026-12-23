@@ -13,13 +13,15 @@ struct RoamControlApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if appModel.hasCompletedOnboarding || shouldBypassOnboarding {
-                    HomeView(showSettingsInitially: shouldShowSettingsInitially)
-                    .transition(.opacity)
-                } else {
-                    OnboardingView()
-                        .transition(.opacity)
+            LicensedRootView {
+                Group {
+                    if appModel.hasCompletedOnboarding || shouldBypassOnboarding {
+                        HomeView(showSettingsInitially: shouldShowSettingsInitially)
+                            .transition(.opacity)
+                    } else {
+                        OnboardingView()
+                            .transition(.opacity)
+                    }
                 }
             }
                 .environment(appModel)
