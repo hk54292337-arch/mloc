@@ -15,6 +15,8 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                LicenseSettingsSection()
+
                 CollapsibleSection("外观", key: SettingsPanel.appearance, expanded: $expandedGroups) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("主题")
