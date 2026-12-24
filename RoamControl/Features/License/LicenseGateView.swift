@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// 根包装视图：复用 xixi 原有导航与环境，未激活时呈现同风格 Liquid Glass 授权页
+/// 根包装视图：复用 xixi 原有导航与环境，支持首次安装 10 分钟免费体验，到期后呈现同风格 Liquid Glass 授权页
 struct LicensedRootView<Content: View>: View {
     @ObservedObject private var licenseManager = LicenseManager.shared
     @Environment(\.scenePhase) private var scenePhase
@@ -14,7 +14,7 @@ struct LicensedRootView<Content: View>: View {
     var body: some View {
         ZStack {
             switch licenseManager.state {
-            case .unlocked:
+            case .unlocked, .trial:
                 content()
                     .transition(.opacity)
             case .checking:
@@ -52,7 +52,7 @@ struct LicenseGateView: View {
             return ("验证中…", .blue, true)
         }
         if let msg = manager.errorMessage, msg.contains("过期") || msg.contains("结束") {
-            return ("已过期", .red, false)
+            return ("已到期", .red, false)
         }
         if manager.errorMessage != nil {
             return ("待处理", .orange, false)
@@ -279,6 +279,18 @@ struct LicenseGateView: View {
                 .buttonStyle(LicensePressStyle())
                 .disabled(manager.isSubmitting)
 
+                if manager.canResumeTrial, let rem = manager.trialRemainingSeconds {
+                    Button {
+                        manager.resumeTrialIfAvailable()
+                    } label: {
+                        Text("返回继续免费体验（剩余 \(LicenseManager.formatTrialRemaining(rem))）")
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, -2)
+                }
+
                 Text("如需换机，请复制下方设备码联系客服解绑")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -338,20 +350,34 @@ struct LicenseGateView: View {
     }
 }
 
-/// 嵌入 SettingsView 的授权信息栏
+/// 嵌入 SettingsView 的授权信息栏（区分 10 分钟体验中 与 已激活状态）
 struct LicenseSettingsSection: View {
     @ObservedObject private var manager = LicenseManager.shared
 
     var body: some View {
         Section("授权信息") {
-            LabeledContent("有效期", value: LicenseManager.formatRemaining(expiresAt: manager.expiresAt))
-            LabeledContent("设备码", value: manager.deviceShortID)
-                .textSelection(.enabled)
-            Button("重新验证授权") {
-                Task { await manager.manualRevalidate() }
-            }
-            Button("切换卡密", role: .destructive) {
-                manager.signOutLocal()
+            switch manager.state {
+            case .trial:
+                LabeledContent("状态", value: "免费体验中")
+                if let rem = manager.trialRemainingSeconds {
+                    LabeledContent("剩余体验", value: LicenseManager.formatTrialRemaining(rem))
+                }
+                LabeledContent("设备码", value: manager.deviceShortID)
+                    .textSelection(.enabled)
+                Button("立即输入卡密激活") {
+                    manager.openActivationDuringTrial()
+                }
+            default:
+                LabeledContent("状态", value: "已激活")
+                LabeledContent("有效期", value: LicenseManager.formatRemaining(expiresAt: manager.expiresAt))
+                LabeledContent("设备码", value: manager.deviceShortID)
+                    .textSelection(.enabled)
+                Button("重新验证授权") {
+                    Task { await manager.manualRevalidate() }
+                }
+                Button("切换卡密", role: .destructive) {
+                    manager.signOutLocal()
+                }
             }
         }
     }

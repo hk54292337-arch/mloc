@@ -94,11 +94,12 @@ jobs:
           TAG="v1.4-xixi-${{ github.run_number }}"
           SHA=$(shasum -a 256 "build/${IPA_NAME}" | awk '{print $1}')
           gh release create "$TAG" "build/${IPA_NAME}" \
-            --title "xixi v1.4 卡密版（未签名 · 隐藏齿轮）" \
+            --title "xixi v1.4 卡密版（10分钟云控体验 · 未签名 · 隐藏齿轮）" \
             --notes "未签名 IPA，请使用支持 Network Extension（packet-tunnel-provider 与 allow-vpn）的证书重签或 TrollStore 安装。
 
           - 对接现有发卡后端：https://api.gggggka.bond/license（Ed25519 公钥验签，一机一码）
           - UI 风格对齐 xixi v1.4（WlocPalette / CardSurface / Liquid Glass）
+          - 支持首次安装 10 分钟免费体验（可通过仓库 trial-config.json 云端随时改时长或开关）
           - 已隐藏首页右上角设置齿轮（点「就绪 >」或侧边栏仍可打开设置）
           - 保留全部原项目版权与 AGPL-3.0 协议
 
