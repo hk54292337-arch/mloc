@@ -17,7 +17,7 @@ enum TunnelConfiguration {
     static let defaultPeerIP = "10.7.0.1/32"
 
     /// VPN 配置在系统设置里显示的名称。
-    static let displayName = "MLoc"
+    static let displayName = "xixi"
 
     // MARK: - WLOC MITM（CVE-2026-114015）
 

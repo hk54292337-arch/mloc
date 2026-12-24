@@ -226,7 +226,7 @@ final class PathSimulationController {
         )
 
         if case .idle = appModel.deviceSession.phase, phase == .preparing {
-            phase = .failed("MLoc 无法启动移动会话。")
+            phase = .failed("xixi 无法启动移动会话。")
         }
     }
 
@@ -377,7 +377,7 @@ final class PathSimulationController {
                 )
 
                 guard let coordinate = currentPath.coordinate(at: self.distanceTravelled) else {
-                    self.phase = .failed("MLoc 无法沿此路线移动。")
+                    self.phase = .failed("xixi 无法沿此路线移动。")
                     return
                 }
 

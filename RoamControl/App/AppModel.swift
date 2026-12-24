@@ -577,7 +577,7 @@ final class AppModel {
         among favourites: [LocationTarget]
     ) -> String {
         guard !favourites.isEmpty else {
-            return "收藏还是空的。先在 MLoc 里收藏几个地点，再用快捷指令按名字调用。"
+            return "收藏还是空的。先在 xixi 里收藏几个地点，再用快捷指令按名字调用。"
         }
         let shown = 12
         let names = favourites.prefix(shown).map { "「\($0.name)」" }.joined(separator: "、")

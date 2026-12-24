@@ -8,9 +8,9 @@ enum LocationIntentError: Error, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .unavailable:
-            return "当前无法开始模拟：WLOC MITM 不可用，请打开 MLoc 检查系统版本。"
+            return "当前无法开始模拟：WLOC MITM 不可用，请打开 xixi 检查系统版本。"
         case .needsForeground(let reason):
-            return "\(reason)请打开 MLoc 查看详情。"
+            return "\(reason)请打开 xixi 查看详情。"
         }
     }
 }
@@ -135,7 +135,7 @@ struct LocationSimulationStateIntent: AppIntent {
     static var title: LocalizedStringResource = "是否正在模拟位置"
 
     static var description = IntentDescription(
-        "返回 MLoc 当前是否正在模拟位置，用于在快捷指令里判断接下来该设置位置还是该恢复。"
+        "返回 xixi 当前是否正在模拟位置，用于在快捷指令里判断接下来该设置位置还是该恢复。"
     )
 
     /// 只读应用内的状态，不碰网络，可以后台完成。

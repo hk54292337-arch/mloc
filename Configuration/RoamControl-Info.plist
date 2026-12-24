@@ -10,7 +10,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>MLoc</string>
+	<string>xixi</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -60,9 +60,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>MLoc uses your location to show and recenter on your real position after a location session stops, and to show the weather where you are.</string>
+	<string>xixi uses your location to show and recenter on your real position after a location session stops, and to show the weather where you are.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>MLoc keeps a low-power location session alive so the simulated location stays active while you switch to other apps.</string>
+	<string>xixi keeps a low-power location session alive so the simulated location stays active while you switch to other apps.</string>
 	<key>RoamControlBuildTimestamp</key>
 	<string>$(ROAMCONTROL_BUILD_TIMESTAMP)</string>
 	<key>RoamControlTelemetryAppID</key>

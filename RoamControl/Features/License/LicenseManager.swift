@@ -8,11 +8,11 @@ import UIKit
 enum LicenseConfig {
     static let baseURL = "https://api.gggggka.bond/license"
     static let publicKeyBase64URL = "sSvtgFE5TZ1GyaWqPIy6JYOckrSD_jBHXFotZbo1CUg"
-    static let keychainService = "com.huami.mloc.license"
-    static let tokenKey = "mloc.lic.token"
-    static let deviceKey = "mloc.lic.device"
-    static let expiryKey = "mloc.lic.expiresAt"
-    static let clockOffsetKey = "mloc.lic.clockOffset"
+    static let keychainService = "com.xixi.app.license"
+    static let tokenKey = "xixi.lic.token"
+    static let deviceKey = "xixi.lic.device"
+    static let expiryKey = "xixi.lic.expiresAt"
+    static let clockOffsetKey = "xixi.lic.clockOffset"
     static let recheckIntervalSeconds: TimeInterval = 15 * 60
 }
 

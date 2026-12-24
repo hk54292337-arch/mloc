@@ -13,7 +13,7 @@ import Foundation
 final class LocationRefreshRunner {
     static let shared = LocationRefreshRunner()
 
-    static let taskIdentifier = "\(Bundle.main.bundleIdentifier ?? "com.huami.mloc").location.refresh"
+    static let taskIdentifier = "\(Bundle.main.bundleIdentifier ?? "com.xixi.app").location.refresh"
 
     private var registered = false
     private var pendingWork: ((@escaping (Double, String) -> Void) async -> Bool)?

@@ -152,7 +152,7 @@ struct SettingsView: View {
                     NavigationLink {
                         AboutRoamControlView()
                     } label: {
-                        Label("关于 MLoc", systemImage: "info.circle")
+                        Label("关于 xixi", systemImage: "info.circle")
                     }
 
                     LabeledContent("版本", value: versionText)
@@ -168,7 +168,7 @@ struct SettingsView: View {
                     }
                     .foregroundStyle(.primary)
 
-                    Button("重置 MLoc", role: .destructive) {
+                    Button("重置 xixi", role: .destructive) {
                         isConfirmingReset = true
                     }
 
@@ -189,7 +189,7 @@ struct SettingsView: View {
                 .environment(appModel)
         }
         .confirmationDialog(
-            "确定重置 MLoc？",
+            "确定重置 xixi？",
             isPresented: $isConfirmingReset,
             titleVisibility: .visible
         ) {

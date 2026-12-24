@@ -380,7 +380,7 @@
 				INFOPLIST_FILE = "Configuration/RoamControl-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.mloc;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xixi.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				ROAMCONTROL_BUILD_TIMESTAMP = "2026-10-14T14:32:57Z";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -406,7 +406,7 @@
 				INFOPLIST_FILE = "Configuration/RoamControl-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.mloc;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xixi.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				ROAMCONTROL_BUILD_TIMESTAMP = "2026-10-14T14:32:57Z";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -427,14 +427,14 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Configuration/WlocLiveActivity-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = MLoc;
+				INFOPLIST_KEY_CFBundleDisplayName = xixi;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.mloc.LiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xixi.app.LiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -455,14 +455,14 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = "Configuration/WlocLiveActivity-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = MLoc;
+				INFOPLIST_KEY_CFBundleDisplayName = xixi;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.4;
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.mloc.LiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xixi.app.LiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -488,7 +488,7 @@
 					"$(SRCROOT)/WLocMitm/include",
 				);
 				INFOPLIST_FILE = "Configuration/WlocTunnel-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "MLoc 本机隧道";
+				INFOPLIST_KEY_CFBundleDisplayName = "xixi 本机隧道";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -499,7 +499,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/WLocMitm/libwloc_mitm.a",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.mloc.WlocTunnel;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xixi.app.WlocTunnel;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -526,7 +526,7 @@
 					"$(SRCROOT)/WLocMitm/include",
 				);
 				INFOPLIST_FILE = "Configuration/WlocTunnel-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "MLoc 本机隧道";
+				INFOPLIST_KEY_CFBundleDisplayName = "xixi 本机隧道";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -537,7 +537,7 @@
 					"$(inherited)",
 					"$(SRCROOT)/WLocMitm/libwloc_mitm.a",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.huami.mloc.WlocTunnel;
+				PRODUCT_BUNDLE_IDENTIFIER = com.xixi.app.WlocTunnel;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

@@ -28,10 +28,10 @@ enum TunnelIntentError: Error, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .unavailable:
-            return "当前安装的 MLoc 不含 WlocTunnel 扩展，WLOC MITM 无法工作。"
+            return "当前安装的 xixi 不含 WlocTunnel 扩展，WLOC MITM 无法工作。"
         case .needsInitialSetup:
             // LocalizedStringResource 只接受字符串字面量，不能用 + 拼接。
-            return "隧道尚未配置。请先在 MLoc 的「设置 → 设备 → 本机隧道」里启用一次，系统会请求添加 VPN 配置；之后即可从快捷指令控制。"
+            return "隧道尚未配置。请先在 xixi 的「设置 → 设备 → 本机隧道」里启用一次，系统会请求添加 VPN 配置；之后即可从快捷指令控制。"
         case .didNotConnect(let message):
             return "\(message)"
         }
@@ -46,7 +46,7 @@ struct ControlLocalTunnelIntent: AppIntent {
 
     // IntentDescription 只有 init(stringLiteral:)，参数必须是单个字面量。
     static var description = IntentDescription(
-        "启用或停止 MLoc 内置的本机隧道。WLOC MITM 代理运行在 WlocTunnel 扩展内，需要这条隧道保持运行。"
+        "启用或停止 xixi 内置的本机隧道。WLOC MITM 代理运行在 WlocTunnel 扩展内，需要这条隧道保持运行。"
     )
 
     /// 不需要打开应用：VPN 配置已存在时，启动隧道可以在后台完成。

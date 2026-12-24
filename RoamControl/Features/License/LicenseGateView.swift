@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// 根包装视图：复用 MLoc 原有导航与环境，未激活时呈现同风格 Liquid Glass 授权页
+/// 根包装视图：复用 xixi 原有导航与环境，未激活时呈现同风格 Liquid Glass 授权页
 struct LicensedRootView<Content: View>: View {
     @ObservedObject private var licenseManager = LicenseManager.shared
     @Environment(\.scenePhase) private var scenePhase
@@ -37,7 +37,7 @@ struct LicensedRootView<Content: View>: View {
     }
 }
 
-/// 高度对齐 MLoc 1.4 的原生 Liquid Glass 卡密激活页（直接复用 WlocPalette 与 CardSurface）
+/// 高度对齐 xixi 1.4 的原生 Liquid Glass 卡密激活页（直接复用 WlocPalette 与 CardSurface）
 struct LicenseGateView: View {
     @ObservedObject private var manager = LicenseManager.shared
     @Environment(\.colorScheme) private var colorScheme
@@ -75,7 +75,7 @@ struct LicenseGateView: View {
 
                 Spacer(minLength: 24)
 
-                // 中央悬浮卡片（直接复用 MLoc 原生 .cardSurface() 圆角 24 系统玻璃）
+                // 中央悬浮卡片（直接复用 xixi 原生 .cardSurface() 圆角 24 系统玻璃）
                 mainCard
                     .padding(.horizontal, 16)
                     .frame(maxWidth: 440)
@@ -101,7 +101,7 @@ struct LicenseGateView: View {
                 Image(systemName: "location.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(WlocPalette.accent)
-                Text("MLoc")
+                Text("xixi")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
             }

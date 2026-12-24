@@ -36,8 +36,8 @@ struct StatusCard: View {
         case .notConfigured: "当前安装包缺少 WlocTunnel 扩展。"
         case .unsupported: WlocCompatibility.unsupportedMessage
         case .ready: "WLOC MITM 已就绪。"
-        case .connecting: "MLoc 正在准备本机隧道与 WLOC 代理。"
-        case .active: "MLoc 正在模拟位置。"
+        case .connecting: "xixi 正在准备本机隧道与 WLOC 代理。"
+        case .active: "xixi 正在模拟位置。"
         case .failed(let message): message
         }
     }

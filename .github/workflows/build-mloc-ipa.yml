@@ -1,4 +1,4 @@
-name: Build MLoc 1.4 Licensed IPA
+name: Build xixi 1.4 Licensed IPA
 
 on:
   workflow_dispatch:
@@ -55,7 +55,7 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -archivePath "$PWD/build/MLoc.xcarchive" \
+            -archivePath "$PWD/build/xixi.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -66,12 +66,12 @@ jobs:
       - name: Package unsigned IPA
         run: |
           set -e
-          APP_PATH="$PWD/build/MLoc.xcarchive/Products/Applications/RoamControl.app"
+          APP_PATH="$PWD/build/xixi.xcarchive/Products/Applications/RoamControl.app"
           test -d "$APP_PATH"
           test -d "$APP_PATH/PlugIns/WlocTunnel.appex"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Info.plist")
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP_PATH/Info.plist")
-          OUT_NAME="MLoc-${VERSION}-${BUILD}-licensed-unsigned.ipa"
+          OUT_NAME="xixi-${VERSION}-${BUILD}-licensed-unsigned.ipa"
           mkdir -p "$PWD/build/Payload"
           cp -R "$APP_PATH" "$PWD/build/Payload/"
           (cd "$PWD/build" && zip -qry "$OUT_NAME" Payload)
@@ -82,7 +82,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: MLoc-licensed-unsigned-ipa
+          name: xixi-licensed-unsigned-ipa
           path: build/*.ipa
           retention-days: 14
 
@@ -91,14 +91,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          TAG="v1.4-licensed-${{ github.run_number }}"
+          TAG="v1.4-xixi-${{ github.run_number }}"
           SHA=$(shasum -a 256 "build/${IPA_NAME}" | awk '{print $1}')
           gh release create "$TAG" "build/${IPA_NAME}" \
-            --title "MLoc v1.4 卡密版（未签名 · 隐藏齿轮）" \
+            --title "xixi v1.4 卡密版（未签名 · 隐藏齿轮）" \
             --notes "未签名 IPA，请使用支持 Network Extension（packet-tunnel-provider 与 allow-vpn）的证书重签或 TrollStore 安装。
 
           - 对接现有发卡后端：https://api.gggggka.bond/license（Ed25519 公钥验签，一机一码）
-          - UI 风格对齐 MLoc 1.4（WlocPalette / CardSurface / Liquid Glass）
+          - UI 风格对齐 xixi v1.4（WlocPalette / CardSurface / Liquid Glass）
           - 已隐藏首页右上角设置齿轮（点「就绪 >」或侧边栏仍可打开设置）
           - 保留全部原项目版权与 AGPL-3.0 协议
 

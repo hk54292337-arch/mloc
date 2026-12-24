@@ -5,7 +5,7 @@ struct UsageStatisticsPrivacyView: View {
         List {
             Section {
                 Label {
-                    Text("启用共享后，MLoc 仅发送一小组固定的匿名活动计数。")
+                    Text("启用共享后，xixi 仅发送一小组固定的匿名活动计数。")
                 } icon: {
                     Image(systemName: "checkmark.shield.fill")
                         .foregroundStyle(.green)

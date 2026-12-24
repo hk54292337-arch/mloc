@@ -70,7 +70,7 @@ private struct RefreshGuideCard: View {
                     fill: tint
                 )
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("MLoc · 定位服务刷新")
+                    Text("xixi · 定位服务刷新")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
                     Text(headline)

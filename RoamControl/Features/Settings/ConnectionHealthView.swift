@@ -199,7 +199,7 @@ struct ConnectionHealthView: View {
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
         let tunnelText = tunnelController.map { tunnelStatusText($0.status) } ?? "读取中"
         return [
-            "MLoc \(version) (\(build))",
+            "xixi \(version) (\(build))",
             "系统：\(ProcessInfo.processInfo.operatingSystemVersionString)",
             "Bundle：\(Bundle.main.bundleIdentifier ?? "未知")",
             "CVE-2026-114015 受影响：\(WlocCompatibility.isVulnerable ? "是" : "否（已修复）")",

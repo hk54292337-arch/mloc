@@ -9,9 +9,9 @@ struct AboutRoamControlView: View {
 
             CollapsibleSection("开源致谢", key: AboutSection.acknowledgements, expanded: $expandedSections) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Link("MLoc（本项目）", destination: URL(string: "https://github.com/huami1314/mloc")!)
+                    Link("MLoc（上游开源项目）", destination: URL(string: "https://github.com/huami1314/mloc")!)
 
-                    Text("MLoc 在开源项目 wloc-ios 的基础上二次修改，wloc-ios 又源自 Roam Control。原代码遵循 MIT 许可，本项目以 AGPL-3.0 发布。感谢各上游作者的工作。")
+                    Text("xixi 基于开源项目 MLoc（AGPL-3.0）、wloc-ios 与 Roam Control（MIT）二次修改。本项目遵循 AGPL-3.0 发布，感谢各上游作者的工作。")
                         .fixedSize(horizontal: false, vertical: true)
 
                     Link("wloc-ios（直接上游）", destination: URL(string: "https://github.com/ios151/wloc-ios-source")!)
@@ -35,7 +35,7 @@ struct AboutRoamControlView: View {
 
             CollapsibleSection("免责声明", key: AboutSection.disclaimer, expanded: $expandedSections) {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("MLoc 仅供在你自己拥有并控制的设备上进行定位相关的开发与测试。")
+                    Text("xixi 仅供在你自己拥有并控制的设备上进行定位相关的开发与测试。")
                         .fixedSize(horizontal: false, vertical: true)
 
                     Text("位置模拟会影响所有依赖系统定位的应用。在使用导航、紧急呼叫、出行服务或位置共享功能之前，请务必先恢复真实位置。")
@@ -50,7 +50,7 @@ struct AboutRoamControlView: View {
             }
 
             CollapsibleSection("工作原理", key: AboutSection.quickStart, expanded: $expandedSections) {
-                stepRow(1, "MLoc 通过 WlocTunnel 扩展启动本机隧道，把 gs-loc.apple.com 的 HTTPS 请求交给扩展内的 Go 代理。")
+                stepRow(1, "xixi 通过 WlocTunnel 扩展启动本机隧道，把 gs-loc.apple.com 的 HTTPS 请求交给扩展内的 Go 代理。")
                 stepRow(2, "代理发送「畸形叶子证书 + 真 Apple 证书链」通过 CVE-2026-114015 的证书校验，并返回改写后的 WLOC 响应。")
                 stepRow(3, "搜索、选择或放置一个位置，点击开始位置模拟即可。")
                 stepRow(4, "如果系统缓存了旧定位，App 会在后台自动刷新（iOS 26+ 用系统持续任务，否则用画中画续命），无需操作；停止模拟后也会自动切回真实定位。")
@@ -77,13 +77,13 @@ struct AboutRoamControlView: View {
                 )
             }
         }
-        .navigationTitle("关于 MLoc")
+        .navigationTitle("关于 xixi")
         .navigationBarTitleDisplayMode(.inline)
     }
 
     private var appSummary: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("MLoc")
+            Text("xixi")
                 .font(.title2.weight(.bold))
             Text("模拟本机定位，供 App 开发与测试使用。仅用于你自己拥有并控制的设备。")
                 .font(.footnote)

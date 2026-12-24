@@ -1,7 +1,7 @@
-# Codemagic CI —— 使用 Mac mini M2 构建 MLoc 1.4 卡密版未签名 IPA
+# Codemagic CI —— 使用 Mac mini M2 构建 xixi 1.4 卡密版未签名 IPA
 workflows:
   unsigned-ipa:
-    name: MLoc 1.4 Licensed Unsigned IPA
+    name: xixi 1.4 Licensed Unsigned IPA
     max_build_duration: 45
     instance_type: mac_mini_m2
     environment:
@@ -52,7 +52,7 @@ workflows:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -archivePath "$CM_BUILD_DIR/MLoc.xcarchive" \
+            -archivePath "$CM_BUILD_DIR/xixi.xcarchive" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -63,12 +63,12 @@ workflows:
       - name: 打包未签名 IPA
         script: |
           set -e
-          APP_PATH="$CM_BUILD_DIR/MLoc.xcarchive/Products/Applications/RoamControl.app"
+          APP_PATH="$CM_BUILD_DIR/xixi.xcarchive/Products/Applications/RoamControl.app"
           test -d "$APP_PATH"
           test -d "$APP_PATH/PlugIns/WlocTunnel.appex"
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP_PATH/Info.plist")
           BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$APP_PATH/Info.plist")
-          OUT_NAME="MLoc-${VERSION}-${BUILD}-licensed-unsigned.ipa"
+          OUT_NAME="xixi-${VERSION}-${BUILD}-licensed-unsigned.ipa"
           WORK="$CM_BUILD_DIR/ipa_work"
           rm -rf "$WORK" && mkdir -p "$WORK/Payload"
           cp -R "$APP_PATH" "$WORK/Payload/"
