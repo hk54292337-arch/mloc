@@ -1,32 +1,18 @@
 import SwiftUI
 
 struct AboutRoamControlView: View {
-    @State private var expandedSections: Set<AboutSection> = [.acknowledgements, .disclaimer]
+    @State private var expandedSections: Set<AboutSection> = [.disclaimer]
 
     var body: some View {
         List {
             appSummary
 
             CollapsibleSection("开源致谢", key: AboutSection.acknowledgements, expanded: $expandedSections) {
-                VStack(alignment: .leading, spacing: 10) {
-                    Link("MLoc（上游开源项目）", destination: URL(string: "https://github.com/huami1314/mloc")!)
+                VStack(alignment: .leading, spacing: 8) {
+                    Link("wloc-ios", destination: URL(string: "https://github.com/ios151/wloc-ios-source")!)
 
-                    Text("xixi 基于开源项目 MLoc（AGPL-3.0）、wloc-ios 与 Roam Control（MIT）二次修改。本项目遵循 AGPL-3.0 发布，感谢各上游作者的工作。")
+                    Text("感谢 wloc-ios 及上游开源项目（Roam Control / MIT、LocalDevVPN / StosVPN License），本项目遵循 AGPL-3.0 协议发布。")
                         .fixedSize(horizontal: false, vertical: true)
-
-                    Link("wloc-ios（直接上游）", destination: URL(string: "https://github.com/ios151/wloc-ios-source")!)
-
-                    Link("Roam Control（原始项目）", destination: URL(string: "https://github.com/seanhowarthdev/Roam-Control")!)
-
-                    Text("本机隧道基于 LocalDevVPN 的 PacketTunnelProvider 实现（StosVPN License，Copyright (c) 2025 SideStore Team，原作者 Stossy11）。")
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Link("LocalDevVPN（隧道实现）", destination: URL(string: "https://github.com/jkcoxson/LocalDevVPN")!)
-
-                    Text("WLOC MITM 的 TLS 证书校验绕过基于 CVE-2026-114015（畸形叶子证书 + 真 Apple 证书链），参考 acheong08 的复现仓库。")
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Link("CVE-2026-114015（WLOC MITM 参考实现）", destination: URL(string: "https://github.com/acheong08/CVE-2026-114015")!)
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
