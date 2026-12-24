@@ -9,8 +9,6 @@ struct AboutRoamControlView: View {
 
             CollapsibleSection("开源致谢", key: AboutSection.acknowledgements, expanded: $expandedSections) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Link("wloc-ios", destination: URL(string: "https://github.com/ios151/wloc-ios-source")!)
-
                     Text("感谢 wloc-ios 及上游开源项目（Roam Control / MIT、LocalDevVPN / StosVPN License），本项目遵循 AGPL-3.0 协议发布。")
                         .fixedSize(horizontal: false, vertical: true)
                 }
